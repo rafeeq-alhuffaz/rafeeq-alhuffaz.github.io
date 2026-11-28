@@ -18,8 +18,10 @@ jobs:
           for p in 0 1 2 3; do head -c -1 parts/p$p.txt; done > site/index.html
           base64 -d icons/i192.b64 > site/icon-192.png
           base64 -d icons/i512.b64 > site/icon-512.png
-          cp sw.js manifest.webmanifest site/
-          echo "e71d7f8832d465688bb82d75017729f2bca8ded5bd7148f2643f4a5068359ffd  site/index.html" | sha256sum -c
+          base64 -d icons/apple.b64 > site/apple-touch-icon.png
+          base64 -d icons/fav.b64 > site/favicon.ico
+          cp sw.js manifest.webmanifest icon.svg site/
+          echo "42cc5913da9ed43ee19eada57433c3460593fbb957718109ccf9ef7bdb4dd8eb  site/index.html" | sha256sum -c
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
