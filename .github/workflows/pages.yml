@@ -19,7 +19,7 @@ jobs:
           base64 -d icons/i192.b64 > site/icon-192.png
           base64 -d icons/i512.b64 > site/icon-512.png
           cp sw.js manifest.webmanifest site/
-          echo "fde284a5b8cdfd030e4f8b03e61a977b7293ab6bcc0b1540fa247cbf06e0955e  site/index.html" | sha256sum -c
+          echo "e71d7f8832d465688bb82d75017729f2bca8ded5bd7148f2643f4a5068359ffd  site/index.html" | sha256sum -c
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
