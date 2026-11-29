@@ -15,13 +15,13 @@ jobs:
       - name: assemble
         run: |
           mkdir site
-          for p in 0 1 2 3 4 5 6 7 8 9 10 11 12; do head -c -1 parts/p$p.txt; done > site/index.html
+          for p in 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do head -c -1 parts/p$p.txt; done > site/index.html
           base64 -d icons/i192.b64 > site/icon-192.png
           base64 -d icons/i512.b64 > site/icon-512.png
           base64 -d icons/apple.b64 > site/apple-touch-icon.png
           base64 -d icons/fav.b64 > site/favicon.ico
           cp sw.js manifest.webmanifest icon.svg site/
-          echo "16ee8f7ba2501360d025bf3f6a638a79715431d54e6754759f5714df21af4a3a  site/index.html" | sha256sum -c
+          echo "dfeca9d1c40f05efc484cc181415fa7b124b271df52a087d89c121d75d6ff0dd  site/index.html" | sha256sum -c
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
