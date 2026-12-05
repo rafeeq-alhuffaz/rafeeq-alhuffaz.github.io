@@ -24,7 +24,7 @@ jobs:
           base64 -d icons/fav.b64 > site/favicon.ico
           cp sw.js manifest.webmanifest icon.svg site/
           echo "cbf73c9bbefce00ae2e31818b550fe29000befb5840181db398fd5ecdf810f79  site/index.html" | sha256sum -c
-          echo "a55d6acf961420143efc82976f71f84381b1c8ed28ed73f02cc15725771787f7  site/data.js" | sha256sum -c
+          echo "c4a3a6660526ef0e9573e7af4ed1da2b0a0bbe3a0c8ca92a0fb6c7cd8fe91893  site/data.js" | sha256sum -c
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
