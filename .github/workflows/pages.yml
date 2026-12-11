@@ -14,22 +14,27 @@ jobs:
       - uses: actions/checkout@v4
       - name: assemble
         run: |
+          set -e
           mkdir site
-          for p in 0 1 2 3; do head -c -1 parts/p$p.txt; done > site/index.html
-          for p in 0 1 2 3 4 5 6 7; do head -c -1 parts/d$p.txt; done > site/data.js
-          cat parts/d8.txt >> site/data.js
+          cp index.html site/index.html
+          cp sw.js site/sw.js
+          cp manifest.webmanifest icon.svg site/
+          if [ -f data.js ]; then cp data.js site/data.js; fi
+          if [ -d data ]; then mkdir -p site/data && cp data/*.js site/data/; fi
           base64 -d icons/i192.b64 > site/icon-192.png
           base64 -d icons/i512.b64 > site/icon-512.png
           base64 -d icons/apple.b64 > site/apple-touch-icon.png
           base64 -d icons/fav.b64 > site/favicon.ico
-          cp sw.js manifest.webmanifest icon.svg site/
-          # integrity checks (replaces the hard-pinned sha256 gate, which made every
-          # content push fail until a second commit updated the pin)
+          # gates: fail the build instead of publishing a partial site
           test -s site/index.html
-          test -s site/data.js
           grep -q '</html>' site/index.html
-          tail -c 2 site/data.js | grep -q '};'
-          sha256sum site/index.html site/data.js
+          test -s site/sw.js
+          if [ ! -s site/data.js ] && [ -z "$(ls site/data/*.js 2>/dev/null)" ]; then
+            echo "no data files found" >&2
+            exit 1
+          fi
+          sha256sum site/index.html site/sw.js
+          ls -l site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
