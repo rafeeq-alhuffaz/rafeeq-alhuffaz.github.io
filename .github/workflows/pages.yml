@@ -28,6 +28,7 @@ jobs:
           test -s site/index.html
           test -s site/data.js
           grep -q '</html>' site/index.html
+          tail -c 2 site/data.js | grep -q '};'
           sha256sum site/index.html site/data.js
       - uses: actions/upload-pages-artifact@v3
         with:
