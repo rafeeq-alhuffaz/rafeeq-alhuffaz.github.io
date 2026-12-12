@@ -1,4 +1,4 @@
-window.RAFEEQ_DATA.araf={
+window.RAFEEQ_DATA=window.RAFEEQ_DATA||{};window.RAFEEQ_DATA.araf={
  "quarters": [
   {
    "n": 63,

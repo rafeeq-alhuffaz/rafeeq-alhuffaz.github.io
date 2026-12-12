@@ -1,4 +1,4 @@
-window.RAFEEQ_DATA.araf.groups={
+window.RAFEEQ_DATA=window.RAFEEQ_DATA||{};window.RAFEEQ_DATA.araf=window.RAFEEQ_DATA.araf||{};window.RAFEEQ_DATA.araf.groups={
  "63-66": {
   "munfaridat": [
    {

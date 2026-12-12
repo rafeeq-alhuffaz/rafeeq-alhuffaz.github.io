@@ -1,4 +1,4 @@
-const C='rafeeq-v104';
+const C='rafeeq-v105';
 const A=['./','./index.html','./data/baqarah.js','./data/imran-1.js','./data/imran-groups.js','./data/nisa-1.js','./data/nisa-groups.js','./data/maida-1.js','./data/maida-groups.js','./data/anam-1.js','./data/anam-groups.js','./data/extra_verses.js','./data/quarter_starts.js','./data/araf-1.js','./data/araf-groups.js','./data/anfal.js','./data/tawbah.js','./data/yunus.js','./data/hud.js','./data/yusuf.js','./data/rad.js','./data/ibrahim.js'];
 const OPT=['./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./favicon.ico','./icon.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A.map(u=>new Request(u,{cache:'reload'}))).then(()=>Promise.allSettled(OPT.map(u=>c.add(new Request(u,{cache:'reload'})))))));self.skipWaiting()});

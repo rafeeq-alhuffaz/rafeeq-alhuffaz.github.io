@@ -1,4 +1,4 @@
-window.RAFEEQ_DATA=window.RAFEEQ_DATA||{};window.RAFEEQ_DATA.maida.groups={
+window.RAFEEQ_DATA=window.RAFEEQ_DATA||{};window.RAFEEQ_DATA.maida=window.RAFEEQ_DATA.maida||{};window.RAFEEQ_DATA.maida.groups={
  "44-49": {
   "munfaridat": [
    {

@@ -1,4 +1,4 @@
-window.RAFEEQ_DATA.tawbah={
+window.RAFEEQ_DATA=window.RAFEEQ_DATA||{};window.RAFEEQ_DATA.tawbah={
  "quarters": [
   {
    "n": 77,

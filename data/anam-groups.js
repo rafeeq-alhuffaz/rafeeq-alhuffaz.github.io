@@ -1,4 +1,4 @@
-window.RAFEEQ_DATA=window.RAFEEQ_DATA||{};window.RAFEEQ_DATA.anam.groups={
+window.RAFEEQ_DATA=window.RAFEEQ_DATA||{};window.RAFEEQ_DATA.anam=window.RAFEEQ_DATA.anam||{};window.RAFEEQ_DATA.anam.groups={
  "53-58": {
   "munfaridat": [
    {

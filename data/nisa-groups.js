@@ -1,4 +1,4 @@
-window.RAFEEQ_DATA=window.RAFEEQ_DATA||{};window.RAFEEQ_DATA.nisa.groups={
+window.RAFEEQ_DATA=window.RAFEEQ_DATA||{};window.RAFEEQ_DATA.nisa=window.RAFEEQ_DATA.nisa||{};window.RAFEEQ_DATA.nisa.groups={
  "32-33": {
   "munfaridat": [
    {
