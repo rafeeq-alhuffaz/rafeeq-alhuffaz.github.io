@@ -16,7 +16,18 @@ jobs:
         run: |
           set -e
           mkdir site
-          cp index.html site/index.html
+          if [ -f parts/p0.txt ]; then
+            ( for p in 0 1 2 3; do head -c -1 parts/p$p.txt; done ) > site/index.html.tmp || true
+            if [ -s site/index.html.tmp ] && tail -c 300 site/index.html.tmp | grep -q '</html>'; then
+              mv site/index.html.tmp site/index.html
+            else
+              echo 'parts assembly failed; falling back to index.html' >&2
+              rm -f site/index.html.tmp
+              cp index.html site/index.html
+            fi
+          else
+            cp index.html site/index.html
+          fi
           cp sw.js site/sw.js
           cp manifest.webmanifest icon.svg site/
           if [ -f data.js ]; then cp data.js site/data.js; fi
