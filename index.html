@@ -1198,6 +1198,30 @@ const APP_SHARE_TEXT = "تطبيق «رفيق الحفاظ» لمراجعة وض
   /* تثبيت التطبيق على الشاشة الرئيسية */
   window.addEventListener('appinstalled', function () { gaEvent('pwa_installed'); });
 
+  /* ---------- قياس ضغطات التثبيت (قياس فقط — لا يغيّر أي محتوى) ---------- */
+  function rafTrack(name, params) {
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {}
+  }
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    var btn = t && t.closest ? t.closest('button') : null;
+    if (!btn) return;
+    var cls = String(btn.className || '');
+    var txt = String(btn.textContent || '').trim();
+    var where = '';
+    if (cls.indexOf('raf-install-pill') > -1) where = 'pill';
+    else if (cls.indexOf('raf-install-btn') > -1) where = 'banner';
+    else if (txt === 'تثبيت التطبيق' || txt === 'تثبيت') where = 'text';
+    if (where) rafTrack('install_click', { where: where });
+  }, true);
+
+  /* فتح التطبيق من الشاشة الرئيسية (يشمل iOS حيث لا يُطلق appinstalled) */
+  try {
+    if ((window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true) {
+      rafTrack('pwa_standalone_open');
+    }
+  } catch (e) {}
+
   /* انتهاء اختبار «اختبر نفسك» */
   var quizDone = false;
   if (window.MutationObserver) {
