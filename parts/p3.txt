@@ -989,10 +989,23 @@ const APP_SHARE_TEXT = "تطبيق «رفيق الحفاظ» لمراجعة وض
     var id = String(GA_MEASUREMENT_ID || '').trim();
     return id !== '' && id !== GA_PLACEHOLDER && /^G-[A-Za-z0-9]{4,}$/.test(id);
   }
+  /* بيئة التشغيل: review للنسخة التجريبية، live للأساسي — عشان أرقام التجربة تتفصل عن الحقيقية */
+  var GA_ENV = (function () {
+    try {
+      var p = String(location.pathname || '');
+      var q = String(location.search || '');
+      if (p.indexOf('/rafeeq-review/') > -1 || p.indexOf('/preview') > -1 || /[?&]env=review/.test(q)) return 'review';
+    } catch (e) {}
+    return 'live';
+  })();
+  /* آخر شاشة مفتوحة: الرئيسية أو سورة/ربع/جزء */
+  var gaView = 'home';
   function gaEvent(name, params) {
     try {
       if (!gaIdReady() || typeof window.gtag !== 'function') return;
-      window.gtag('event', name, params || {});
+      var p = params || {};
+      p.app_env = GA_ENV;
+      window.gtag('event', name, p);
     } catch (e) {}
   }
   var gaLoaded = false;
@@ -1013,12 +1026,12 @@ const APP_SHARE_TEXT = "تطبيق «رفيق الحفاظ» لمراجعة وض
   gaLoad();
 
   /* تثبيت التطبيق على الشاشة الرئيسية */
-  window.addEventListener('appinstalled', function () { gaEvent('pwa_installed'); });
+  window.addEventListener('appinstalled', function () {
+    gaEvent('download', { file_type: 'pwa_app', method: 'appinstalled', page: gaView });
+  });
 
   /* ---------- قياس ضغطات التثبيت (قياس فقط — لا يغيّر أي محتوى) ---------- */
-  function rafTrack(name, params) {
-    try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {}
-  }
+  function rafTrack(name, params) { gaEvent(name, params); }
   document.addEventListener('click', function (ev) {
     var t = ev.target;
     var btn = t && t.closest ? t.closest('button') : null;
@@ -1038,6 +1051,36 @@ const APP_SHARE_TEXT = "تطبيق «رفيق الحفاظ» لمراجعة وض
       rafTrack('pwa_standalone_open');
     }
   } catch (e) {}
+
+  /* فتح ربع/جزء/سورة — الحدث اللي بيقول أكتر حاجة بتتفتح */
+  var gaSurah = '';
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var back = t.closest('button.raf-fbtn, button.raf-sbtn');
+    if (back) { gaView = 'home'; return; }
+    var btn = t.closest('button');
+    if (!btn) return;
+    var txt = String(btn.textContent || '').trim();
+    var nameEl = btn.querySelector ? btn.querySelector('.raf-qbtn-name') : null;
+    if (btn.classList && btn.classList.contains('raf-qbtn') && nameEl) {
+      var rangeEl = btn.querySelector('.raf-qbtn-range');
+      var name = String(nameEl.textContent || '').trim();
+      var range = rangeEl ? String(rangeEl.textContent || '').trim() : '';
+      var type = /^الربع/.test(name) ? 'quarter' : (/^الجزء/.test(name) ? 'juz' : 'surah');
+      if (type === 'surah') gaSurah = name.replace(/^سورة\s*/, '');
+      gaView = type + ':' + (gaSurah ? gaSurah + ':' : '') + name;
+      gaEvent(type === 'surah' ? 'surah_open' : 'quarter_open',
+        { view_type: type, surah: gaSurah, view_name: name, view_range: range });
+      return;
+    }
+    /* فتح سورة من قائمة الرئيسية (شكل الأكورديون) */
+    if (/^سورة\s/.test(txt)) {
+      gaSurah = txt.replace(/^سورة\s*/, '').replace(/[\u25BE\u25B2\u25B4\s]+$/, '').trim();
+      gaView = 'surah:' + gaSurah;
+      gaEvent('surah_open', { view_type: 'surah', surah: gaSurah, view_name: gaSurah, view_range: '' });
+    }
+  }, true);
 
   /* انتهاء اختبار «اختبر نفسك» */
   var quizDone = false;
