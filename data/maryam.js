@@ -4,7 +4,7 @@ window.RAFEEQ_DATA=window.RAFEEQ_DATA||{};window.RAFEEQ_DATA.maryam={
    "n": 126,
    "k": 1,
    "j": 16,
-   "pre": true,
+   "pre": false,
    "surah": "سُورَةُ مَرْيَمَ",
    "ordinal": "الْأَوَّلُ",
    "range": "١ - ٢١",
