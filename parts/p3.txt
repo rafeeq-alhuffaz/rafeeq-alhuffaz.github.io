@@ -1019,6 +1019,7 @@ const APP_SHARE_TEXT = "تطبيق «رفيق الحفاظ» لمراجعة وض
   /* تثبيت التطبيق على الشاشة الرئيسية */
   window.addEventListener('appinstalled', function () {
     gaEvent('download', { file_type: 'pwa_app', method: 'appinstalled', page: gaView });
+    rafTrack('pwa_installed', { method: 'appinstalled', page: gaView });
   });
 
   /* ---------- قياس ضغطات التثبيت (قياس فقط — لا يغيّر أي محتوى) ---------- */
